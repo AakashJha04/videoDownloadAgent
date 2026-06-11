@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video Download Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <div class="panel input-panel">
+          <div class="brand-row">
+            <div>
+              <p class="eyebrow">Local batch downloader</p>
+              <h1>Video Download Agent</h1>
+            </div>
+            <span id="dependencyStatus" class="status-pill">Checking...</span>
+          </div>
+
+          <form id="downloadForm">
+            <label for="urls">Video URLs</label>
+            <textarea
+              id="urls"
+              name="urls"
+              spellcheck="false"
+              placeholder="https://example.com/video-1&#10;https://example.com/video-2.mp4"
+              required
+            ></textarea>
+
+            <label for="outputDir">Save folder</label>
+            <input id="outputDir" name="outputDir" type="text" />
+
+            <label class="toggle-row" for="saveTheVideoFallback">
+              <input id="saveTheVideoFallback" name="saveTheVideoFallback" type="checkbox" />
+              <span>
+                <strong>Use SaveTheVideo fallback</strong>
+                <small>When yt-dlp fails, send each URL to SaveTheVideo and download the returned file.</small>
+              </span>
+            </label>
+
+            <div class="actions">
+              <button id="startButton" type="submit">
+                <span class="button-icon">↓</span>
+                Start Download
+              </button>
+              <button id="clearButton" type="button" class="secondary">
+                Clear
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel results-panel">
+          <div class="results-header">
+            <div>
+              <p class="eyebrow">Queue</p>
+              <h2 id="jobTitle">No active job</h2>
+            </div>
+            <span id="jobState" class="status-pill muted">Idle</span>
+          </div>
+
+          <div id="emptyState" class="empty-state">
+            Paste a list of public video links or direct video files to begin.
+          </div>
+
+          <div id="jobList" class="job-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
